@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { X, Check, ShoppingBag, MessageCircle, Ruler } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { isVariantAvailable, isProductAvailable } from '../utils/variantHelpers';
+import { CutoutProductImage } from './CutoutProductImage';
 
 export const ProductDetailModal: React.FC = () => {
   const {
@@ -130,13 +131,14 @@ export const ProductDetailModal: React.FC = () => {
             <div>
               <div className="relative aspect-[4/3] bg-transparent flex items-center justify-center">
                 <div className="garment-float-stage w-full h-full flex items-center justify-center">
-                  <div className="garment-shadow-wrap w-full h-full flex items-center justify-center">
-                    <img
-                      src={activeImage}
-                      alt={product.name}
-                      referrerPolicy="no-referrer"
-                      className="garment-cutout-img max-h-full max-w-full w-auto h-auto object-contain"
-                    />
+                  <div className="garment-float-motion w-full h-full flex items-center justify-center">
+                    <div className="garment-shadow-wrap w-full h-full flex items-center justify-center">
+                      <CutoutProductImage
+                        src={activeImage}
+                        alt={product.name}
+                        loading="eager"
+                      />
+                    </div>
                   </div>
                 </div>
 
@@ -154,24 +156,24 @@ export const ProductDetailModal: React.FC = () => {
                 </div>
               </div>
 
-              {/* Thumbnails Gallery */}
+              {/* Thumbnails Gallery (Transparent Silhouettes) */}
               {images.length > 1 && (
                 <div className="flex gap-3 mt-5 overflow-x-auto pb-1">
                   {images.map((img, idx) => (
                     <button
                       key={idx}
+                      type="button"
                       onClick={() => setActiveImageIndex(idx)}
-                      className={`relative w-16 h-16 overflow-hidden border transition-all shrink-0 cursor-pointer ${
+                      className={`relative w-16 h-16 p-1 bg-transparent transition-all shrink-0 cursor-pointer flex items-center justify-center border-b-2 ${
                         activeImageIndex === idx
-                          ? 'border-[#132D0A] ring-1 ring-[#132D0A]'
-                          : 'border-[#000000]/20 opacity-60 hover:opacity-100'
+                          ? 'border-[#132D0A] opacity-100 scale-105'
+                          : 'border-transparent opacity-55 hover:opacity-100'
                       }`}
                     >
-                      <img
+                      <CutoutProductImage
                         src={img}
                         alt={`Vista ${idx + 1}`}
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover"
+                        loading="lazy"
                       />
                     </button>
                   ))}

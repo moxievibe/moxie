@@ -1,6 +1,7 @@
 import React from 'react';
 import { X, Trash2, ShoppingBag, ArrowRight, Truck } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { CutoutProductImage } from './CutoutProductImage';
 
 export const CartDrawer: React.FC = () => {
   const {
@@ -89,13 +90,14 @@ export const CartDrawer: React.FC = () => {
 
                 return (
                   <div key={`${item.product.id}-${index}`} className="py-5 first:pt-0 last:pb-0 flex gap-4">
-                    {/* Thumbnail */}
-                    <img
-                      src={item.product.images?.[0] || '/src/assets/images/moxie_tshirt_black_1793892891603.jpg'}
-                      alt={item.product.name}
-                      referrerPolicy="no-referrer"
-                      className="w-20 h-20 object-cover bg-[#F1F0F0] shrink-0 border border-[#000000]/15"
-                    />
+                    {/* Transparent Silhouette Thumbnail */}
+                    <div className="w-20 h-20 flex items-center justify-center shrink-0 garment-shadow-wrap">
+                      <CutoutProductImage
+                        src={item.product.images?.[0] || '/src/assets/images/moxie_tshirt_black_1793892891603.jpg'}
+                        alt={item.product.name}
+                        loading="lazy"
+                      />
+                    </div>
 
                     {/* Info */}
                     <div className="flex-1 flex flex-col justify-between min-w-0">

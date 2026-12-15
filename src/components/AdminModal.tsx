@@ -2018,6 +2018,31 @@ export const AdminModal: React.FC = () => {
                         required
                       />
                     </div>
+
+                    <div className="sm:col-span-2 pt-2 border-t border-neutral-800/80">
+                      <label className="block text-neutral-400 mb-1 font-bold">
+                        Foto o Video de Portada (URL o Subida Directa)
+                      </label>
+                      <div className="flex flex-col sm:flex-row gap-2">
+                        <input
+                          type="text"
+                          value={tempBannerUrl}
+                          onChange={(e) => setTempBannerUrl(e.target.value)}
+                          placeholder="URL de foto o video (.mp4 / .mov) para la portada"
+                          className="flex-1 px-3 py-2 bg-neutral-950 border border-neutral-700 rounded text-white"
+                        />
+                        <label className="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-neutral-800 hover:bg-neutral-700 text-white rounded cursor-pointer font-bold shrink-0">
+                          <Upload className="w-3.5 h-3.5 text-[#4ade80]" />
+                          <span>Subir Media</span>
+                          <input
+                            type="file"
+                            accept="image/*,video/*"
+                            onChange={handleBannerUpload}
+                            className="hidden"
+                          />
+                        </label>
+                      </div>
+                    </div>
                   </div>
 
                   <div className="text-right pt-3 border-t border-neutral-800">
@@ -2025,7 +2050,7 @@ export const AdminModal: React.FC = () => {
                       type="submit"
                       className="px-5 py-2 text-xs font-bold uppercase bg-white text-black hover:bg-neutral-200 rounded cursor-pointer"
                     >
-                      Guardar Tasa y WhatsApp
+                      Guardar Tasa, Portada y WhatsApp
                     </button>
                   </div>
                 </form>

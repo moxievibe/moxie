@@ -43,17 +43,15 @@ export const Navbar: React.FC = () => {
   return (
     <header className="sticky top-0 z-40 bg-[#000000] border-b-2 border-[#132D0A]">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 h-20 flex items-center justify-between gap-8">
-        {/* Zone 1: Untouched MOXIE Logo */}
-        <a
-          href="#"
-          onDoubleClick={(e) => {
-            e.preventDefault();
-            setIsAdminModalOpen(true);
-          }}
-          className="hover:opacity-85 transition-opacity shrink-0"
+        {/* Zone 1: Untouched MOXIE Logo (Click or tap opens Admin Panel) */}
+        <button
+          type="button"
+          onClick={() => setIsAdminModalOpen(true)}
+          aria-label="Abrir panel de administración MOXIE"
+          className="hover:opacity-85 transition-opacity shrink-0 cursor-pointer bg-transparent border-0 p-0 focus:outline-none"
         >
           <MoxieLogo variant="header" />
-        </a>
+        </button>
 
         {/* Zone 2: Indie Poster / Zine Navigation */}
         <nav className="hidden md:flex items-center gap-8 text-xs font-semibold tracking-[0.18em] uppercase text-[#F1F0F0]">

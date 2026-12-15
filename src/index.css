@@ -126,19 +126,18 @@
   animation: hero-logo-enter 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Borderless Organic Floating Garment Cutout (Auto-applies to all current & new products) */
+/* Pure Transparent PNG Cutout Floating Garment Elevation (Auto-applies to all current & new products) */
 @keyframes garment-float {
   0%,
   100% {
     transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(0, -9px, 0);
+    transform: translate3d(0, -10px, 0);
   }
 }
 
 .garment-float-stage {
-  mix-blend-mode: multiply;
   background-color: transparent;
 }
 
@@ -148,19 +147,15 @@
 }
 
 .garment-shadow-wrap {
-  filter: drop-shadow(0 20px 22px rgba(0, 0, 0, 0.2)) drop-shadow(0 8px 12px rgba(19, 45, 10, 0.14));
+  filter: drop-shadow(0 20px 18px rgba(0, 0, 0, 0.22)) drop-shadow(0 8px 10px rgba(19, 45, 10, 0.14));
   transition: filter 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, filter;
 }
 
 .group:hover .garment-shadow-wrap,
 .group:active .garment-shadow-wrap {
-  transform: translate3d(0, -6px, 0) scale(1.04);
-  filter: drop-shadow(0 28px 30px rgba(0, 0, 0, 0.26)) drop-shadow(0 12px 16px rgba(19, 45, 10, 0.2));
-}
-
-.garment-cutout-img {
-  -webkit-mask-image: radial-gradient(ellipse 84% 82% at 50% 50%, #000000 66%, rgba(0, 0, 0, 0.78) 82%, transparent 99%);
-  mask-image: radial-gradient(ellipse 84% 82% at 50% 50%, #000000 66%, rgba(0, 0, 0, 0.78) 82%, transparent 99%);
+  transform: translate3d(0, -8px, 0) scale(1.045);
+  filter: drop-shadow(0 28px 24px rgba(0, 0, 0, 0.28)) drop-shadow(0 12px 14px rgba(19, 45, 10, 0.2));
 }
 
 /* Hide horizontal scrollbar on clean carousel tracks */

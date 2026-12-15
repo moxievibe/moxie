@@ -4,6 +4,7 @@ import { Product } from '../types';
 import { useStore } from '../context/StoreContext';
 import { isProductAvailable } from '../utils/variantHelpers';
 import { ZineSparkle } from './ZineMarks';
+import { CutoutProductImage } from './CutoutProductImage';
 
 interface ProductCardProps {
   product: Product;
@@ -53,23 +54,18 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, index = 0 }) 
         </span>
       </div>
 
-      {/* Pure Freestanding Floating Garment Cutout (Zero Boxes, Zero Photo Frames) */}
-      <div className="relative h-64 sm:h-72 flex items-center justify-center mb-4 bg-transparent">
-        <div
-          className="garment-float-stage w-full h-full flex items-center justify-center"
-        >
+      {/* Pure Freestanding Floating Garment Cutout (True Transparent PNG Silhouette, Zero Boxes) */}
+      <div className="relative h-64 sm:h-72 flex items-center justify-center mb-4 bg-transparent overflow-visible">
+        <div className="garment-float-stage w-full h-full flex items-center justify-center">
           <div
             className="garment-float-motion w-full h-full flex items-center justify-center"
             style={{ animationDelay: floatDelay }}
           >
             <div className="garment-shadow-wrap w-full h-full flex items-center justify-center">
-              <img
+              <CutoutProductImage
                 src={primaryImage}
                 alt={product.name}
-                referrerPolicy="no-referrer"
-                className={`garment-cutout-img max-h-full max-w-full w-auto h-auto object-contain transition-transform duration-500 ease-out ${
-                  available ? '' : 'opacity-45 grayscale'
-                }`}
+                className={available ? '' : 'opacity-45 grayscale'}
                 loading="lazy"
               />
             </div>
