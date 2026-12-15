@@ -1,111 +1,114 @@
-@import url('https://fonts.googleapis.com/css2?family=Bowlby+One&family=Dela+Gothic+One&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&family=Titan+One&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --color-moxie-green: #003314;
-  --color-moxie-green-light: #004d1f;
-  --color-moxie-green-dark: #00240e;
-  --font-display: "Titan One", "Dela Gothic One", "Bowlby One", "Montserrat", sans-serif;
-  --font-sans: "Montserrat", system-ui, sans-serif;
-  --font-mono: "Montserrat", monospace;
+  --color-moxie-forest: #132D0A;
+  --color-moxie-black: #000000;
+  --color-moxie-smoke: #F1F0F0;
+  --font-display: "Anton", Impact, sans-serif;
+  --font-sans: "Open Sauce One", "Open Sauce Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Open Sauce One", "Open Sauce Sans", system-ui, monospace;
 }
 
 /* ==========================================================================
-   MOXIE TYPOGRAPHY SYSTEM
-   - Títulos grandes: Ultra-gruesos, estilo de bloque bubble del logo (Titan One / Dela Gothic)
-   - Subtítulos, descripciones y textos: Misma familia moderna geométrica (Montserrat)
-     con grosor moderado (medium/semibold) para lectura 100% nítida y comprensible.
+   MOXIE EDITORIAL SPORTS MAGAZINE DESIGN SYSTEM
+   - Paleta estricta: #132D0A (Verde Bosque Oscuro), #000000 (Negro Puro), #F1F0F0 (Blanco Humo)
+   - Títulos principales: Anton en MAYÚSCULAS
+   - Subtítulos: Anton en minúsculas
+   - Textos, descripciones, precios y botones/UI: Open Sauce
    ========================================================================== */
 
-html,
-body,
-#root {
-  font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
-  font-weight: 500;
-  background-color: #0a0a0a;
-  color: #ffffff;
-  scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer base {
+  html,
+  body,
+  #root {
+    font-family: "Open Sauce One", "Open Sauce Sans", system-ui, -apple-system, sans-serif;
+    font-weight: 400;
+    background-color: #F1F0F0;
+    color: #000000;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* 1. TÍTULOS PRINCIPALES: Anton en MAYÚSCULAS */
+  h1,
+  h2 {
+    font-family: "Anton", Impact, sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  /* 2. SUBTÍTULOS: Anton en minúsculas, limpia y proporcionada */
+  h3 {
+    font-family: "Anton", Impact, sans-serif;
+    font-weight: 400;
+    text-transform: lowercase;
+    letter-spacing: 0.015em;
+  }
+
+  /* 3. TEXTOS, DESCRIPCIONES, PRECIOS, NAVEGACIÓN Y BOTONES: Open Sauce */
+  body,
+  p,
+  span,
+  a,
+  button,
+  nav,
+  label,
+  input,
+  select,
+  textarea,
+  li,
+  td,
+  th,
+  h4 {
+    font-family: "Open Sauce One", "Open Sauce Sans", system-ui, -apple-system, sans-serif;
+  }
 }
 
-/* 1. TÍTULOS GRANDES: Se mantienen tal como están, masivos, gruesos y de alto impacto */
-h1,
-h2,
-h3,
-.font-display,
-.font-moxie,
-.hero-title,
-[class*="font-display"] {
-  font-family: 'Titan One', 'Dela Gothic One', 'Bowlby One', 'Montserrat', system-ui, sans-serif !important;
-  font-weight: 900 !important;
+.font-editorial-title {
+  font-family: "Anton", Impact, sans-serif !important;
+  font-weight: 400 !important;
+  text-transform: uppercase;
   letter-spacing: 0.02em;
 }
 
-/* 2. MENÚS DE NAVEGACIÓN Y BOTONES DE ACCIÓN: Marcados, deportivos y con peso fuerte */
-nav,
-nav a,
-header nav a,
-header button,
-button,
-a.inline-flex,
-.btn,
-[role="button"] {
-  font-family: 'Montserrat', 'Titan One', system-ui, sans-serif !important;
-  font-weight: 800 !important;
-  letter-spacing: 0.03em;
+.font-editorial-subtitle {
+  font-family: "Anton", Impact, sans-serif !important;
+  font-weight: 400 !important;
+  text-transform: lowercase;
+  letter-spacing: 0.015em;
 }
 
-/* 3. SUBTÍTULOS, DESCRIPCIONES, TEXTOS PEQUEÑOS Y ESCRITOS:
-   Misma tipografía geométrica Montserrat, con grosor moderado (regular a semibold)
-   para que se lean y entiendan perfectamente sin saturar la vista. */
-p,
-span,
-label,
-input,
-select,
-textarea,
-li,
-td,
-th,
+.font-sans,
 .font-mono,
-code,
-kbd,
-samp {
-  font-family: 'Montserrat', system-ui, -apple-system, sans-serif !important;
+.font-ui {
+  font-family: "Open Sauce One", "Open Sauce Sans", system-ui, -apple-system, sans-serif !important;
 }
 
-p, li, td, th {
-  font-weight: 450;
-  line-height: 1.5;
+/* Editorial Floating Product Card Elevation (Zero heavy borders or boxy shadows) */
+.editorial-float-media {
+  box-shadow: 0 22px 44px -22px rgba(19, 45, 10, 0.24), 0 8px 18px -12px rgba(0, 0, 0, 0.14);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Subtítulos destacados y etiquetas */
-h4,
-.subtitle,
-p.font-bold,
-span.font-bold,
-label.font-bold {
-  font-weight: 700 !important;
+.group:hover .editorial-float-media,
+.group:active .editorial-float-media {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 54px -22px rgba(19, 45, 10, 0.32), 0 12px 24px -14px rgba(0, 0, 0, 0.18);
 }
 
-strong,
-b {
-  font-weight: 800 !important;
-}
-
-/* Custom scrollbars for clean streetwear feel */
+/* Custom minimal scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: #F1F0F0;
 }
 ::-webkit-scrollbar-thumb {
-  background: #262626;
-  border-radius: 3px;
+  background: #132D0A;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #003314;
+  background: #000000;
 }

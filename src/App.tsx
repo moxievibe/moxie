@@ -88,11 +88,11 @@ const StoreContent: React.FC = () => {
   const whatsappDirectUrl = `https://wa.me/${settings.whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Hola equipo MOXIE! Quiero hacer una consulta sobre la colección.')}`;
 
   return (
-    <div className="min-h-screen flex flex-col bg-neutral-950 text-white font-sans selection:bg-[#003314] selection:text-[#4ade80]">
+    <div className="min-h-screen flex flex-col bg-[#F1F0F0] text-[#000000] font-sans selection:bg-[#132D0A] selection:text-[#F1F0F0]">
       {/* Top Navbar without public admin button */}
       <Navbar />
 
-      {/* Main Streetwear Content Area */}
+      {/* Main Editorial Content Area */}
       <main className="flex-1">
         <Hero />
         <CatalogSection />
@@ -111,15 +111,15 @@ const StoreContent: React.FC = () => {
       {/* Feedback Toast alerts */}
       <ToastContainer />
 
-      {/* Floating WhatsApp Quick Contact Button (Streetwear Green) */}
+      {/* Floating WhatsApp Quick Contact Button (Editorial Dark Forest & Smoke White) */}
       <a
         href={whatsappDirectUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Contactar a MOXIE por WhatsApp"
-        className="fixed bottom-6 right-6 z-30 inline-flex items-center gap-2 px-4 py-3 bg-[#003314] hover:bg-[#005220] text-white rounded-full shadow-2xl border border-[#005220] transition-all cursor-pointer text-xs font-mono font-bold tracking-wider uppercase hover:scale-105 active:scale-95 group"
+        className="fixed bottom-6 right-6 z-30 inline-flex items-center gap-2.5 px-5 py-3 bg-[#132D0A] hover:bg-[#000000] text-[#F1F0F0] border border-[#000000] transition-colors cursor-pointer text-xs font-semibold tracking-[0.16em] uppercase"
       >
-        <MessageCircle className="w-5 h-5 text-[#4ade80] group-hover:scale-110 transition-transform" />
+        <MessageCircle className="w-4 h-4 text-[#F1F0F0] shrink-0" />
         <span className="hidden sm:inline">WhatsApp MOXIE</span>
       </a>
     </div>

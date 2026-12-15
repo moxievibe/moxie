@@ -359,9 +359,9 @@
     "whatsappNumber": "584244578410",
     "instagramUrl": "https://instagram.com/moxievibe",
     "tiktokUrl": "https://tiktok.com/@moxievibee",
-    "exchangeRateBs": 904.45,
+    "exchangeRateBs": 914.02,
     "bcvAutoSync": true,
-    "bcvLastUpdated": "2026-11-12T00:00:00-04:00",
+    "bcvLastUpdated": "2026-11-16T00:00:00-04:00",
     "bcvSource": "Banco Central de Venezuela (bcv.org.ve)",
     "categories": [
       "Ropa",
@@ -428,5 +428,5 @@
     }
   ],
   "orders": [],
-  "updatedAt": "2026-11-12T12:37:32.949Z"
+  "updatedAt": "2026-11-16T17:21:28.505Z"
 }

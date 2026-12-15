@@ -52,30 +52,11 @@ function readDb(): MoxieDatabase {
       updatedAt: parsed.updatedAt || new Date().toISOString(),
     };
 
-    // Auto-migrate if exchange rate was outdated (< 200 Bs/$)
+    // Auto-migrate only if exchange rate was outdated (< 200 Bs/$); NEVER overwrite or mutate db.products
     if (!db.settings.exchangeRateBs || db.settings.exchangeRateBs < 200) {
       db.settings.exchangeRateBs = 904.45;
       db.settings.bcvSource = 'Banco Central de Venezuela (bcv.org.ve)';
       db.settings.bcvLastUpdated = new Date().toISOString();
-      writeDb(db);
-    }
-
-    // Ensure products have variantStock and promoCashUSD if not present
-    let productsMigrated = false;
-    db.products = db.products.map((prod) => {
-      const defaultProd = INITIAL_PRODUCTS.find((ip) => ip.id === prod.id);
-      let updatedProd = { ...prod };
-      if (!prod.variantStock && defaultProd?.variantStock) {
-        updatedProd.variantStock = defaultProd.variantStock;
-        productsMigrated = true;
-      }
-      if (prod.promoCashUSD === undefined && defaultProd?.promoCashUSD !== undefined) {
-        updatedProd.promoCashUSD = defaultProd.promoCashUSD;
-        productsMigrated = true;
-      }
-      return updatedProd;
-    });
-    if (productsMigrated) {
       writeDb(db);
     }
 
@@ -466,19 +447,72 @@ async function startServer() {
     res.json({ success: true, id });
   });
 
-  // REST API: Register Customer Order
+  // REST API: Register Customer or Manual CRM Order
   app.post('/api/orders', (req, res) => {
     const db = readDb();
+    const totalUSD = Number(req.body.totalUSD) || 0;
+    const depositUSD = req.body.depositUSD !== undefined ? Number(req.body.depositUSD) : 0;
+    const remainingUSD =
+      req.body.remainingUSD !== undefined
+        ? Number(req.body.remainingUSD)
+        : Math.max(0, totalUSD - depositUSD);
+
     const newOrder = {
       ...req.body,
-      id: req.body.id || `ORD-${Date.now().toString(36).toUpperCase()}`,
+      id: req.body.id || `MOX-${Math.floor(100000 + Math.random() * 900000)}`,
       createdAt: new Date().toISOString(),
-      status: 'recibido',
+      status: req.body.status || 'pendiente',
+      depositUSD,
+      remainingUSD,
     };
     db.orders = [newOrder, ...db.orders];
     writeDb(db);
     broadcast({ type: 'order_created', store: db });
     res.status(201).json({ success: true, order: newOrder });
+  });
+
+  // REST API: Update Existing Order (CRM status, split payment abono/resta, notes)
+  app.put('/api/orders/:id', (req, res) => {
+    const { id } = req.params;
+    const db = readDb();
+    const index = db.orders.findIndex((o: any) => o.id === id);
+    if (index === -1) {
+      return res.status(404).json({ error: 'Pedido no encontrado' });
+    }
+    const current = db.orders[index];
+    const totalUSD = req.body.totalUSD !== undefined ? Number(req.body.totalUSD) : Number(current.totalUSD || 0);
+    const depositUSD =
+      req.body.depositUSD !== undefined
+        ? Math.max(0, Number(req.body.depositUSD))
+        : current.depositUSD !== undefined
+        ? Number(current.depositUSD)
+        : 0;
+    const remainingUSD =
+      req.body.remainingUSD !== undefined
+        ? Math.max(0, Number(req.body.remainingUSD))
+        : Math.max(0, totalUSD - depositUSD);
+
+    db.orders[index] = {
+      ...current,
+      ...req.body,
+      id,
+      totalUSD,
+      depositUSD,
+      remainingUSD,
+    };
+    writeDb(db);
+    broadcast({ type: 'order_updated', store: db });
+    res.json({ success: true, order: db.orders[index] });
+  });
+
+  // REST API: Delete Order from CRM
+  app.delete('/api/orders/:id', (req, res) => {
+    const { id } = req.params;
+    const db = readDb();
+    db.orders = db.orders.filter((o: any) => o.id !== id);
+    writeDb(db);
+    broadcast({ type: 'order_deleted', store: db });
+    res.json({ success: true, id });
   });
 
   // REST API: Reset to Defaults

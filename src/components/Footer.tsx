@@ -8,7 +8,7 @@ const InstagramIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4'
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="2"
+    strokeWidth="1.75"
     strokeLinecap="round"
     strokeLinejoin="round"
     className={className}
@@ -33,70 +33,63 @@ const TikTokIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' })
 
 export const Footer: React.FC = () => {
   const { settings, setIsAdminModalOpen } = useStore();
-
-  const cleanPhone = settings.whatsappNumber.replace(/[^0-9]/g, '');
+  const cleanPhone = (settings.whatsappNumber || '584244578410').replace(/[^0-9]/g, '');
 
   return (
-    <footer className="bg-black text-white font-mono text-xs border-t border-neutral-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8 pb-8 border-b border-neutral-900">
-          {/* Brand Logo & Short Elegant Phrase */}
-          <div className="text-center md:text-left space-y-2">
+    <footer className="bg-[#132D0A] text-[#F1F0F0] text-xs border-t border-[#000000]">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-12 sm:py-14">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-8 pb-10 border-b border-[#F1F0F0]/20">
+          <div className="text-center md:text-left space-y-2.5">
             <MoxieLogo variant="footer" />
-            <p className="text-neutral-400 text-xs mt-1">
-              Marca de ropa deportiva contemporánea.
+            <p className="text-[#F1F0F0]/75 text-xs">
+              Marca de ropa deportiva editorial contemporánea.
             </p>
           </div>
 
-          {/* Clear Social Media & WhatsApp Contact Access */}
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
-            {/* Instagram: @moxievibe */}
+          <div className="flex flex-wrap items-center justify-center gap-4">
             <a
               href="https://instagram.com/moxievibe"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-3 py-2 bg-neutral-900 hover:bg-[#003314] hover:text-[#4ade80] rounded border border-neutral-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 border border-[#F1F0F0]/30 hover:bg-[#F1F0F0] hover:text-[#000000] transition-colors"
             >
-              <InstagramIcon className="w-4 h-4 text-[#4ade80]" />
-              <span className="font-bold text-xs text-white">@moxievibe</span>
+              <InstagramIcon className="w-4 h-4" />
+              <span className="font-semibold text-xs">@moxievibe</span>
             </a>
 
-            {/* TikTok: @moxievibee */}
             <a
               href="https://tiktok.com/@moxievibee"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-3 py-2 bg-neutral-900 hover:bg-[#003314] hover:text-[#4ade80] rounded border border-neutral-800 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 border border-[#F1F0F0]/30 hover:bg-[#F1F0F0] hover:text-[#000000] transition-colors"
             >
-              <TikTokIcon className="w-4 h-4 text-[#4ade80]" />
-              <span className="font-bold text-xs text-white">@moxievibee</span>
+              <TikTokIcon className="w-4 h-4" />
+              <span className="font-semibold text-xs">@moxievibee</span>
             </a>
 
-            {/* Direct WhatsApp Contact */}
             <a
-              href={`https://wa.me/584244578410?text=${encodeURIComponent('Hola equipo MOXIE! Quiero comunicarme con ustedes.')}`}
+              href={`https://wa.me/${cleanPhone}?text=${encodeURIComponent('Hola equipo MOXIE! Quiero comunicarme con ustedes.')}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-3.5 py-2 bg-[#003314] hover:bg-[#005220] text-white rounded border border-[#005220] transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#F1F0F0] hover:bg-[#000000] text-[#000000] hover:text-[#F1F0F0] transition-colors font-semibold"
             >
-              <MessageCircle className="w-4 h-4 text-[#4ade80]" />
-              <span className="font-bold text-xs">WhatsApp: 0424-4578410</span>
+              <MessageCircle className="w-4 h-4" />
+              <span className="text-xs">WhatsApp: 0424-4578410</span>
             </a>
           </div>
         </div>
 
-        {/* Bottom copyright line */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-neutral-500">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[#F1F0F0]/70">
           <p>© {new Date().getFullYear()} {settings.storeName}. Valencia, Venezuela.</p>
           <div className="flex items-center gap-2">
-            {/* Discreet secret trigger: subtle green dot opens admin on click */}
+            {/* Discreet admin access trigger preserved intact */}
             <button
               type="button"
               onClick={() => setIsAdminModalOpen(true)}
-              className="w-2 h-2 rounded-full bg-[#005220] hover:bg-[#4ade80] transition-colors cursor-default"
-              aria-label="Status"
+              className="w-2 h-2 rounded-full bg-[#F1F0F0]/40 hover:bg-[#F1F0F0] transition-colors cursor-default"
+              aria-label="Panel privado"
             />
-            <span>Verde #003314 · Negro · Blanco</span>
+            <span className="tracking-[0.14em] uppercase">Actitud y Estilo</span>
           </div>
         </div>
       </div>

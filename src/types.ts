@@ -38,8 +38,12 @@ export interface FinancialRecord {
   id: string;
   type: 'ingreso' | 'gasto';
   description: string;
-  amountUSD: number;
-  category: string; // ej: 'Venta de Ropa', 'Compra de Tela', 'Confección', 'Empaque', 'Marketing', 'Logística'
+  amountUSD: number; // Valor en USD (o equivalente USD si fue en Bolívares)
+  currency?: 'USD' | 'BS'; // Separación explícita entre Divisas ($) y Bolívares (Bs)
+  amountBs?: number; // Monto original en Bolívares cuando currency === 'BS'
+  exchangeRateAtTime?: number; // Tasa BCV aplicada al momento del registro
+  category: string; // ej: 'Venta de Ropa', 'Lote de Producción - Telas', 'Confección', 'Empaque', etc.
+  batchName?: string; // Lote o drop asociado (ej: 'Drop 01', 'Lote Hoodies')
   date: string;
 }
 
@@ -86,19 +90,32 @@ export interface OrderCustomer {
   notes?: string;
 }
 
+export type OrderCrmStatus = 'pendiente' | 'en_proceso' | 'apartado' | 'enviado' | 'entregado' | 'recibido';
+
+export interface ManualOrderItemSummary {
+  productName: string;
+  color?: string;
+  size?: string;
+  quantity: number;
+}
+
 export interface Order {
   id: string;
   date: string;
   items: CartItem[];
+  manualItemSummary?: ManualOrderItemSummary[]; // Para pedidos registrados manualmente en CRM
   subtotalUSD: number;
   deliveryCostUSD: number;
   totalUSD: number;
+  depositUSD?: number; // Abono inicial en USD ($)
+  remainingUSD?: number; // Resta por pagar en USD ($)
   exchangeRateBs: number;
   totalBs: number;
   customer: OrderCustomer;
   delivery: OrderDelivery;
   paymentMethod: 'bolivares_bcv' | 'divisas_cash'; // 'Bolívares (Tasa BCV)' | 'Divisas (Efectivo/Promo)'
-  status: 'recibido' | 'en_proceso' | 'enviado' | 'entregado';
+  status: OrderCrmStatus;
+  crmNotes?: string;
 }
 
 export interface StoreSettings {
@@ -115,6 +132,7 @@ export interface StoreSettings {
   categories: string[]; // Default ['Ropa', 'Accesorios']
   deliveryZones: DeliveryZone[];
   adminPassword: string; // default "mooxiiee19*"
-  announcement: string;
+  announcement: string; // Anuncio Dinámico Semanal
+  announcementTitle?: string; // Etiqueta / título del anuncio semanal
   showAnnouncement: boolean;
 }

@@ -29,56 +29,54 @@ export const CartDrawer: React.FC = () => {
       role="dialog"
       aria-modal="true"
       aria-label="Bolsa de compras MOXIE"
-      className="fixed inset-0 z-50 overflow-hidden bg-black/75 backdrop-blur-xs transition-opacity"
+      className="fixed inset-0 z-50 overflow-hidden bg-[#000000]/65 backdrop-blur-xs transition-opacity"
       onClick={() => setIsCartOpen(false)}
     >
       <div
         className="fixed inset-y-0 right-0 max-w-full flex pl-8"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="w-screen max-w-md bg-neutral-950 text-white shadow-2xl flex flex-col border-l border-neutral-800">
-          {/* Header */}
-          <div className="p-5 border-b border-neutral-900 flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <ShoppingBag className="w-5 h-5 text-[#4ade80]" />
-              <h2 className="font-display font-extrabold uppercase text-lg tracking-tight">
-                Bolsa MOXIE
+        <div className="w-screen max-w-md bg-[#F1F0F0] text-[#000000] flex flex-col border-l border-[#000000]">
+          {/* Editorial Forest Header */}
+          <div className="p-5 bg-[#132D0A] text-[#F1F0F0] border-b border-[#000000] flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <ShoppingBag className="w-4 h-4 text-[#F1F0F0]" />
+              <h2 className="font-editorial-title uppercase text-2xl tracking-wide leading-none text-[#F1F0F0]">
+                BOLSA MOXIE
               </h2>
-              <span className="text-[11px] font-mono font-bold bg-[#003314] text-[#4ade80] px-2 py-0.5 rounded border border-[#005220] tabular-nums">
+              <span className="text-[10px] font-semibold bg-[#F1F0F0] text-[#000000] px-2.5 py-0.5 tracking-[0.14em] uppercase tabular-nums">
                 {cartCount} {cartCount === 1 ? 'PRENDA' : 'PRENDAS'}
               </span>
             </div>
             <button
               onClick={() => setIsCartOpen(false)}
               aria-label="Cerrar bolsa"
-              className="p-1.5 text-neutral-400 hover:text-white rounded-md hover:bg-neutral-900 transition-colors cursor-pointer"
+              className="p-1.5 text-[#F1F0F0]/80 hover:text-[#F1F0F0] transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
           {/* Delivery methods reminder bar */}
-          <div className="px-5 py-2.5 bg-neutral-900 border-b border-neutral-800 text-[11px] font-mono text-neutral-300 flex items-center justify-between">
-            <span className="flex items-center gap-1.5 text-[#4ade80]">
-              <Truck className="w-3.5 h-3.5" />
-              <span>Pick up Tocuyito · Delivery Valencia · MRW / Tealca</span>
-            </span>
+          <div className="px-5 py-2.5 bg-[#F1F0F0] border-b border-[#000000]/15 text-[11px] text-[#132D0A] font-medium flex items-center gap-2">
+            <Truck className="w-3.5 h-3.5 shrink-0" />
+            <span>Pick up Tocuyito · Delivery Valencia · MRW / Tealca</span>
           </div>
 
           {/* Cart Items List */}
-          <div className="flex-1 overflow-y-auto p-5 divide-y divide-neutral-900">
+          <div className="flex-1 overflow-y-auto p-5 divide-y divide-[#000000]/15">
             {cart.length === 0 ? (
               <div className="h-full flex flex-col items-center justify-center text-center py-12">
-                <ShoppingBag className="w-12 h-12 text-neutral-700 mb-3" />
-                <p className="font-display font-bold uppercase text-base text-white mb-1">
-                  Tu bolsa está vacía
-                </p>
-                <p className="text-xs font-mono text-neutral-500 max-w-xs mb-6">
-                  Explora las prendas del Drop 01 y selecciona tu talla para armar tu pedido.
+                <ShoppingBag className="w-10 h-10 text-[#132D0A]/40 mb-4" />
+                <h3 className="font-editorial-subtitle text-2xl text-[#000000] mb-2 lowercase">
+                  tu bolsa está vacía.
+                </h3>
+                <p className="text-xs text-[#000000]/65 max-w-xs mb-6 leading-relaxed">
+                  Explora las prendas del catálogo editorial y selecciona tu talla o color para armar tu pedido.
                 </p>
                 <button
                   onClick={() => setIsCartOpen(false)}
-                  className="px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-black bg-white rounded-md hover:bg-neutral-200 transition-colors cursor-pointer"
+                  className="px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#F1F0F0] bg-[#132D0A] hover:bg-[#000000] transition-colors cursor-pointer"
                 >
                   Ver Catálogo
                 </button>
@@ -90,42 +88,41 @@ export const CartDrawer: React.FC = () => {
                   .join(' · ');
 
                 return (
-                  <div key={`${item.product.id}-${index}`} className="py-4 first:pt-0 last:pb-0 flex gap-4">
+                  <div key={`${item.product.id}-${index}`} className="py-5 first:pt-0 last:pb-0 flex gap-4">
                     {/* Thumbnail */}
                     <img
                       src={item.product.images?.[0] || '/src/assets/images/moxie_tshirt_black_1793892891603.jpg'}
                       alt={item.product.name}
                       referrerPolicy="no-referrer"
-                      className="w-20 h-20 object-cover rounded-md bg-neutral-900 shrink-0 border border-neutral-800"
+                      className="w-20 h-20 object-cover bg-[#F1F0F0] shrink-0 border border-[#000000]/15"
                     />
 
                     {/* Info */}
-                    <div className="flex-1 flex flex-col justify-between">
+                    <div className="flex-1 flex flex-col justify-between min-w-0">
                       <div>
                         <div className="flex items-start justify-between gap-2">
-                          <h4 className="text-xs font-bold uppercase text-white font-display line-clamp-1">
+                          <h3 className="font-editorial-subtitle text-lg text-[#000000] lowercase leading-tight truncate">
                             {item.product.name}
-                          </h4>
+                          </h3>
                           <button
                             onClick={() => removeFromCart(item.product.id, item.selectedVariants)}
                             aria-label={`Eliminar ${item.product.name}`}
-                            className="text-neutral-500 hover:text-red-400 transition-colors p-1 cursor-pointer"
+                            className="text-[#000000]/45 hover:text-[#000000] transition-colors p-1 cursor-pointer shrink-0"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
                         </div>
 
                         {variantsText && (
-                          <p className="text-[11px] font-mono text-[#4ade80] mt-0.5">
+                          <p className="text-[11px] font-medium text-[#132D0A] mt-0.5">
                             {variantsText}
                           </p>
                         )}
                       </div>
 
                       {/* Pricing and Stepper */}
-                      <div className="flex items-center justify-between mt-2">
-                        {/* Stepper */}
-                        <div className="inline-flex items-center border border-neutral-800 rounded bg-neutral-900">
+                      <div className="flex items-center justify-between mt-3">
+                        <div className="inline-flex items-center border border-[#000000]/25 bg-[#F1F0F0]">
                           <button
                             onClick={() =>
                               updateCartQuantity(
@@ -134,11 +131,11 @@ export const CartDrawer: React.FC = () => {
                                 item.selectedVariants
                               )
                             }
-                            className="px-2 py-0.5 text-xs text-neutral-400 hover:text-white cursor-pointer"
+                            className="px-2.5 py-0.5 text-xs text-[#000000] hover:bg-[#000000]/10 cursor-pointer"
                           >
                             -
                           </button>
-                          <span className="px-2 text-xs font-mono font-bold tabular-nums min-w-[1.5rem] text-center">
+                          <span className="px-2 text-xs font-semibold tabular-nums min-w-[1.5rem] text-center">
                             {item.quantity}
                           </span>
                           <button
@@ -149,17 +146,17 @@ export const CartDrawer: React.FC = () => {
                                 item.selectedVariants
                               )
                             }
-                            className="px-2 py-0.5 text-xs text-neutral-400 hover:text-white cursor-pointer"
+                            className="px-2.5 py-0.5 text-xs text-[#000000] hover:bg-[#000000]/10 cursor-pointer"
                           >
                             +
                           </button>
                         </div>
 
                         <div className="text-right">
-                          <span className="text-sm font-mono font-bold text-white tabular-nums block">
+                          <span className="text-sm font-bold text-[#000000] tabular-nums block">
                             {formatUSD(item.product.priceUSD * item.quantity)}
                           </span>
-                          <span className="text-[10px] font-mono text-neutral-400 tabular-nums">
+                          <span className="text-[11px] font-medium text-[#132D0A] tabular-nums">
                             {formatBs(item.product.priceUSD * item.quantity)}
                           </span>
                         </div>
@@ -173,21 +170,21 @@ export const CartDrawer: React.FC = () => {
 
           {/* Subtotal & Checkout Trigger */}
           {cart.length > 0 && (
-            <div className="p-5 border-t border-neutral-900 bg-neutral-900/60 space-y-4">
-              <div className="space-y-1.5 text-xs font-mono">
-                <div className="flex justify-between text-neutral-400">
+            <div className="p-5 border-t border-[#000000]/20 bg-[#F1F0F0] space-y-4">
+              <div className="space-y-1.5 text-xs">
+                <div className="flex justify-between text-[#000000]/70">
                   <span>Subtotal prendas (USD)</span>
-                  <span className="font-bold text-white tabular-nums">{formatUSD(cartSubtotalUSD)}</span>
+                  <span className="font-bold text-[#000000] tabular-nums">{formatUSD(cartSubtotalUSD)}</span>
                 </div>
-                <div className="flex justify-between text-[#4ade80]">
+                <div className="flex justify-between text-[#132D0A] font-semibold">
                   <span>Subtotal equivalente (Bs)</span>
-                  <span className="font-bold tabular-nums">{formatBs(cartSubtotalUSD)}</span>
+                  <span className="tabular-nums">{formatBs(cartSubtotalUSD)}</span>
                 </div>
-                <div className="flex justify-between text-neutral-500 text-[10px] pt-1">
+                <div className="flex justify-between text-[#000000]/55 text-[11px] pt-1">
                   <span>Tasa oficial de cambio:</span>
                   <span>1$ = {exchangeRateBs} Bs</span>
                 </div>
-                <div className="flex justify-between text-neutral-500 text-[10px]">
+                <div className="flex justify-between text-[#000000]/55 text-[11px]">
                   <span>Método de entrega:</span>
                   <span>Se define en el siguiente paso</span>
                 </div>
@@ -195,9 +192,9 @@ export const CartDrawer: React.FC = () => {
 
               <button
                 onClick={handleProceed}
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 text-xs font-extrabold uppercase tracking-widest text-black bg-white hover:bg-neutral-200 active:scale-98 transition-all cursor-pointer rounded-md shadow-sm"
+                className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#F1F0F0] bg-[#132D0A] hover:bg-[#000000] transition-colors cursor-pointer"
               >
-                <span>Definir Entrega & Pedir por WhatsApp</span>
+                <span>Definir Entrega &amp; Pedir por WhatsApp</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>

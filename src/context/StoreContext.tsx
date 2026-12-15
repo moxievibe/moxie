@@ -8,6 +8,7 @@ import {
   OrderCustomer,
   DeliveryZone,
   FinancialRecord,
+  OrderCrmStatus,
 } from '../types';
 import { INITIAL_PRODUCTS, INITIAL_SETTINGS, INITIAL_FINANCIAL_RECORDS } from '../data/initialProducts';
 
@@ -33,13 +34,19 @@ interface StoreContextType {
   totalInventoryUnits: number;
   totalInventoryValuationUSD: number;
 
-  // Finances (Ingresos y Gastos)
+  // Finances (Ingresos y Gastos - Divisas vs Bolívares)
   financialRecords: FinancialRecord[];
   addFinancialRecord: (record: Omit<FinancialRecord, 'id'>) => void;
   deleteFinancialRecord: (id: string) => void;
   totalIncomeUSD: number;
   totalExpensesUSD: number;
   netProfitUSD: number;
+  incomeDivisasUSD: number;
+  incomeBolivaresBs: number;
+  incomeBolivaresEquivUSD: number;
+  expensesDivisasUSD: number;
+  expensesBolivaresBs: number;
+  expensesBolivaresEquivUSD: number;
 
   // Categories
   categories: string[];
@@ -94,9 +101,12 @@ interface StoreContextType {
   activeOrderConfirmation: Order | null;
   setActiveOrderConfirmation: (order: Order | null) => void;
 
-  // Orders
+  // Orders & CRM
   orders: Order[];
   placeOrder: (customer: OrderCustomer, delivery: OrderDelivery, paymentMethod?: 'bolivares_bcv' | 'divisas_cash') => Order;
+  addManualOrder: (order: Omit<Order, 'id'>) => Promise<void>;
+  updateOrder: (id: string, patch: Partial<Order>) => Promise<void>;
+  deleteOrder: (id: string) => Promise<void>;
   generateWhatsAppOrderUrl: (customer: OrderCustomer, delivery: OrderDelivery, paymentMethod?: 'bolivares_bcv' | 'divisas_cash') => string;
 
   // Notifications
@@ -498,6 +508,30 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
 
   const netProfitUSD = totalIncomeUSD - totalExpensesUSD;
 
+  const incomeDivisasUSD = financialRecords
+    .filter((r) => r.type === 'ingreso' && r.currency !== 'BS')
+    .reduce((sum, r) => sum + r.amountUSD, 0);
+
+  const incomeBolivaresBs = financialRecords
+    .filter((r) => r.type === 'ingreso' && r.currency === 'BS')
+    .reduce((sum, r) => sum + (r.amountBs || r.amountUSD * (r.exchangeRateAtTime || settings.exchangeRateBs || 904.45)), 0);
+
+  const incomeBolivaresEquivUSD = financialRecords
+    .filter((r) => r.type === 'ingreso' && r.currency === 'BS')
+    .reduce((sum, r) => sum + r.amountUSD, 0);
+
+  const expensesDivisasUSD = financialRecords
+    .filter((r) => r.type === 'gasto' && r.currency !== 'BS')
+    .reduce((sum, r) => sum + r.amountUSD, 0);
+
+  const expensesBolivaresBs = financialRecords
+    .filter((r) => r.type === 'gasto' && r.currency === 'BS')
+    .reduce((sum, r) => sum + (r.amountBs || r.amountUSD * (r.exchangeRateAtTime || settings.exchangeRateBs || 904.45)), 0);
+
+  const expensesBolivaresEquivUSD = financialRecords
+    .filter((r) => r.type === 'gasto' && r.currency === 'BS')
+    .reduce((sum, r) => sum + r.amountUSD, 0);
+
   // Inventory stats
   const totalInventoryUnits = products.reduce((sum, p) => sum + (p.stockUnits || 0), 0);
   const totalInventoryValuationUSD = products.reduce(
@@ -723,12 +757,14 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       subtotalUSD: cartSubtotalUSD,
       deliveryCostUSD,
       totalUSD,
+      depositUSD: 0,
+      remainingUSD: totalUSD,
       exchangeRateBs,
       totalBs,
       customer,
       delivery,
       paymentMethod,
-      status: 'recibido',
+      status: 'pendiente' as OrderCrmStatus,
     };
 
     setOrders((prev) => [newOrder, ...prev]);
@@ -744,12 +780,16 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       // offline
     }
 
-    // Automatically record income in store finances
+    // Automatically record income in store finances separated by Divisas vs Bolívares
     addFinancialRecord({
       type: 'ingreso',
       description: `Pedido ${newOrder.id} - ${customer.name}`,
       amountUSD: totalUSD,
+      currency: paymentMethod === 'bolivares_bcv' ? 'BS' : 'USD',
+      amountBs: paymentMethod === 'bolivares_bcv' ? totalBs : undefined,
+      exchangeRateAtTime: exchangeRateBs,
       category: 'Ventas de Ropa',
+      batchName: 'Pedidos Web',
       date: new Date().toLocaleDateString('es-VE', { day: '2-digit', month: 'short', year: 'numeric' }),
     });
 
@@ -758,6 +798,72 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     setIsCheckoutOpen(false);
     setIsCartOpen(false);
     return newOrder;
+  };
+
+  // CRM Manual Order Registration
+  const addManualOrder = async (orderData: Omit<Order, 'id'>) => {
+    const deposit = Number(orderData.depositUSD || 0);
+    const total = Number(orderData.totalUSD || 0);
+    const remaining =
+      orderData.remainingUSD !== undefined
+        ? Number(orderData.remainingUSD)
+        : Math.max(0, total - deposit);
+
+    const newOrder: Order = {
+      ...orderData,
+      id: `MOX-${Math.floor(100000 + Math.random() * 900000)}`,
+      depositUSD: deposit,
+      remainingUSD: remaining,
+    };
+    setOrders((prev) => [newOrder, ...prev]);
+    showToast(`Pedido ${newOrder.id} registrado en el CRM`, 'success');
+    try {
+      await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(newOrder),
+      });
+    } catch (err) {
+      console.error('Error adding manual order:', err);
+    }
+  };
+
+  // CRM Update Order (status, split payment deposit/remaining, notes)
+  const updateOrder = async (id: string, patch: Partial<Order>) => {
+    setOrders((prev) =>
+      prev.map((o) => {
+        if (o.id !== id) return o;
+        const total = patch.totalUSD !== undefined ? Number(patch.totalUSD) : Number(o.totalUSD || 0);
+        const deposit =
+          patch.depositUSD !== undefined ? Math.max(0, Number(patch.depositUSD)) : Number(o.depositUSD || 0);
+        const remaining =
+          patch.remainingUSD !== undefined
+            ? Math.max(0, Number(patch.remainingUSD))
+            : Math.max(0, total - deposit);
+        return { ...o, ...patch, totalUSD: total, depositUSD: deposit, remainingUSD: remaining };
+      })
+    );
+    showToast('Pedido actualizado en tiempo real', 'success');
+    try {
+      await fetch(`/api/orders/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(patch),
+      });
+    } catch (err) {
+      console.error('Error updating order on server:', err);
+    }
+  };
+
+  // CRM Delete Order
+  const deleteOrder = async (id: string) => {
+    setOrders((prev) => prev.filter((o) => o.id !== id));
+    showToast('Pedido eliminado del historial', 'info');
+    try {
+      await fetch(`/api/orders/${id}`, { method: 'DELETE' });
+    } catch (err) {
+      console.error('Error deleting order on server:', err);
+    }
   };
 
   // Generate structured WhatsApp message strictly following requested schema
@@ -871,6 +977,12 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
         totalIncomeUSD,
         totalExpensesUSD,
         netProfitUSD,
+        incomeDivisasUSD,
+        incomeBolivaresBs,
+        incomeBolivaresEquivUSD,
+        expensesDivisasUSD,
+        expensesBolivaresBs,
+        expensesBolivaresEquivUSD,
         categories: settings.categories,
         addCategory,
         deleteCategory,
@@ -914,6 +1026,9 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
         setActiveOrderConfirmation,
         orders,
         placeOrder,
+        addManualOrder,
+        updateOrder,
+        deleteOrder,
         generateWhatsAppOrderUrl,
         toasts,
         showToast,
