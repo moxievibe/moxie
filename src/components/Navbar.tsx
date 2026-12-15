@@ -2,6 +2,7 @@ import React from 'react';
 import { ShoppingBag } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { MoxieLogo } from './MoxieLogo';
+import { ZineSparkle } from './ZineMarks';
 
 const InstagramIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
   <svg
@@ -40,7 +41,7 @@ export const Navbar: React.FC = () => {
   } = useStore();
 
   return (
-    <header className="sticky top-0 z-40 bg-[#132D0A] border-b border-[#000000]">
+    <header className="sticky top-0 z-40 bg-[#000000] border-b-2 border-[#132D0A]">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 h-20 flex items-center justify-between gap-8">
         {/* Zone 1: Untouched MOXIE Logo */}
         <a
@@ -54,34 +55,36 @@ export const Navbar: React.FC = () => {
           <MoxieLogo variant="header" />
         </a>
 
-        {/* Zone 2: Minimalist Editorial Magazine Navigation */}
-        <nav className="hidden md:flex items-center gap-8 text-xs font-medium tracking-[0.16em] uppercase text-[#F1F0F0]">
+        {/* Zone 2: Indie Poster / Zine Navigation */}
+        <nav className="hidden md:flex items-center gap-8 text-xs font-semibold tracking-[0.18em] uppercase text-[#F1F0F0]">
           <a
             href="#"
-            className="hover:opacity-70 transition-opacity whitespace-nowrap shrink-0"
+            className="hover:underline underline-offset-4 transition-all whitespace-nowrap shrink-0"
           >
-            Inicio
+            Portada
           </a>
+          <ZineSparkle className="w-2.5 h-2.5 text-[#132D0A] shrink-0" />
           <a
             href="#catalogo"
-            className="hover:opacity-70 transition-opacity whitespace-nowrap shrink-0"
+            className="hover:underline underline-offset-4 transition-all whitespace-nowrap shrink-0"
           >
             Catálogo
           </a>
+          <ZineSparkle className="w-2.5 h-2.5 text-[#132D0A] shrink-0" />
           <a
             href="#envios"
-            className="hover:opacity-70 transition-opacity whitespace-nowrap shrink-0"
+            className="hover:underline underline-offset-4 transition-all whitespace-nowrap shrink-0"
           >
             Envíos
           </a>
 
-          <div className="flex items-center gap-3 pl-6 border-l border-[#F1F0F0]/25">
+          <div className="flex items-center gap-2.5 pl-5 border-l border-[#F1F0F0]/25">
             <a
               href="https://instagram.com/moxievibe"
               target="_blank"
               rel="noopener noreferrer"
               title="Instagram @moxievibe"
-              className="p-1.5 text-[#F1F0F0] hover:opacity-70 transition-opacity"
+              className="p-1.5 text-[#F1F0F0] hover:bg-[#132D0A] transition-colors"
               aria-label="Instagram de MOXIE @moxievibe"
             >
               <InstagramIcon className="w-4 h-4" />
@@ -92,7 +95,7 @@ export const Navbar: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
               title="TikTok @moxievibee"
-              className="p-1.5 text-[#F1F0F0] hover:opacity-70 transition-opacity"
+              className="p-1.5 text-[#F1F0F0] hover:bg-[#132D0A] transition-colors"
               aria-label="TikTok de MOXIE @moxievibee"
             >
               <TikTokIcon className="w-4 h-4" />
@@ -100,21 +103,21 @@ export const Navbar: React.FC = () => {
           </div>
         </nav>
 
-        {/* Zone 3: BCV Rate & Editorial Bag CTA */}
+        {/* Zone 3: BCV Rate & High-Contrast Bag CTA */}
         <div className="flex items-center gap-5 shrink-0">
           <div className="hidden sm:flex flex-col text-right text-[11px] leading-tight pr-4 border-r border-[#F1F0F0]/25">
-            <span className="text-[#F1F0F0]/70 uppercase tracking-[0.14em] text-[10px]">Tasa BCV</span>
+            <span className="text-[#F1F0F0]/65 uppercase tracking-[0.16em] text-[10px]">Tasa BCV</span>
             <span className="font-semibold text-[#F1F0F0] tabular-nums">1$ = {exchangeRateBs} Bs</span>
           </div>
 
           <button
             onClick={() => setIsCartOpen(true)}
             aria-label={`Bolsa de compras con ${cartCount} prendas`}
-            className="relative inline-flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold tracking-[0.14em] uppercase text-[#000000] bg-[#F1F0F0] hover:bg-[#F1F0F0]/90 transition-all cursor-pointer whitespace-nowrap shrink-0"
+            className="relative inline-flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold tracking-[0.16em] uppercase text-[#F1F0F0] bg-[#132D0A] border border-[#F1F0F0]/35 hover:bg-[#F1F0F0] hover:text-[#000000] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <ShoppingBag className="w-4 h-4" />
             <span className="hidden sm:inline">Bolsa</span>
-            <span className="inline-flex items-center justify-center bg-[#132D0A] text-[#F1F0F0] text-[10px] font-semibold px-1.5 py-0.5 min-w-[20px] tabular-nums">
+            <span className="inline-flex items-center justify-center bg-[#000000] text-[#F1F0F0] text-[10px] font-semibold px-1.5 py-0.5 min-w-[20px] tabular-nums">
               {cartCount}
             </span>
           </button>

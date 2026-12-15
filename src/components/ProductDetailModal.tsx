@@ -112,7 +112,7 @@ export const ProductDetailModal: React.FC = () => {
       onClick={() => setActiveProductModal(null)}
     >
       <div
-        className="relative bg-[#F1F0F0] text-[#000000] w-full max-w-4xl border border-[#000000] overflow-hidden my-4 sm:my-8"
+        className="relative bg-[#F1F0F0] text-[#000000] w-full max-w-4xl border-2 border-[#000000] overflow-hidden my-4 sm:my-8"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
@@ -128,16 +128,20 @@ export const ProductDetailModal: React.FC = () => {
           {/* Left Column: Clean Floating Editorial Gallery */}
           <div className="md:col-span-6 bg-[#F1F0F0] p-6 sm:p-8 flex flex-col justify-between border-b md:border-b-0 md:border-r border-[#000000]/15">
             <div>
-              <div className="editorial-float-media relative aspect-[4/3] bg-[#F1F0F0] overflow-hidden">
-                <img
-                  src={activeImage}
-                  alt={product.name}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
-                />
+              <div className="relative aspect-[4/3] bg-transparent flex items-center justify-center">
+                <div className="garment-float-stage w-full h-full flex items-center justify-center">
+                  <div className="garment-shadow-wrap w-full h-full flex items-center justify-center">
+                    <img
+                      src={activeImage}
+                      alt={product.name}
+                      referrerPolicy="no-referrer"
+                      className="garment-cutout-img max-h-full max-w-full w-auto h-auto object-contain"
+                    />
+                  </div>
+                </div>
 
                 {/* Stock Status Tag */}
-                <div className="absolute top-3 left-3">
+                <div className="absolute top-0 left-0">
                   {isOverallInStock ? (
                     <span className="inline-flex items-center bg-[#132D0A] text-[#F1F0F0] text-[10px] font-semibold px-3 py-1 tracking-[0.18em] uppercase">
                       En Stock
